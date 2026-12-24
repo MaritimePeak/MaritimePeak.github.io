@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>mph &harr; knots</title>
+</head>
+<body>
+  <label>
+    mph
+    <input id="mph" type="number" step="any" placeholder="0">
+  </label>
+
+  <label>
+    knots
+    <input id="knots" type="number" step="any" placeholder="0">
+  </label>
+
+  <script>
+    const MPH_PER_KNOT = 1.852 / 1.609344;
+    const mph = document.getElementById("mph");
+    const knots = document.getElementById("knots");
+
+    mph.addEventListener("input", () => {
+      knots.value = mph.value === "" ? "" : (Number(mph.value) / MPH_PER_KNOT).toFixed(2);
+    });
+
+    knots.addEventListener("input", () => {
+      mph.value = knots.value === "" ? "" : (Number(knots.value) * MPH_PER_KNOT).toFixed(2);
+    });
+  </script>
+</body>
+</html>
