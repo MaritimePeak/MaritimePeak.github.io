@@ -15,6 +15,22 @@
 </style>
 </head>
 <body>
+  <style>
+  html::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -9999;
+    background: url("https://images.pexels.com/photos/27204696/pexels-photo-27204696/free-photo-of-a-blue-and-white-abstract-painting-with-water.jpeg?cs=tinysrgb&dpr=1&w=500") center / cover no-repeat;
+    pointer-events: none;
+  }
+
+  html,
+  body {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+</style>
 
   <img src="https://media.sailwiz.com/a9c7f1d1e1a/tall-ship.jpg" alt="hi if you see this" class="top-left-img">
 
