@@ -1,44 +1,195 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maritime Peak</title>
+<meta name="description" content="Maritime Peak is a WhatsApp channel that posts easy-to-follow nautical information.">
+<meta property="og:title" content="Maritime Peak">
+<meta property="og:description" content="Nautical information on an easily accessible WhatsApp channel.">
+<meta name="theme-color" content="#bfe3e6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya+Sans+SC:wght@800&display=swap">
 <style>
-  .top-left-img {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100px; /* Adjust size as needed */
-    z-index: 1000; /* Keeps it above other content */
- 
-.btn-corner:hover {
-  background-color: #147514;
+:root{color-scheme:light;--sky:#bfe3e6;--ink:#0a3440;--sea:#0b5563;--deep:#083f4b;--red:#c8321f;--foam:#f4fbfa}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--ink);font:18px/1.55 "Alegreya Sans",Candara,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Alegreya Sans SC","Alegreya Sans",Candara,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,6vw,76px)}
+h2{font-size:clamp(32px,4vw,46px)}
+h3{font-size:20px;line-height:1.2;margin:0 0 4px}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,20px)}
+.in{max-width:1200px;margin:auto}
+
+/* Top of the page */
+.hero{position:relative;background:var(--sky);min-height:max(660px,min(100svh,900px));overflow:hidden;padding:0 max(5vw,20px)}
+.hero>*{position:relative}
+.hero .art{position:absolute;inset:0;width:100%;height:100%}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:16px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
+nav div{display:flex;gap:24px}
+nav div a:hover{text-decoration:underline;text-underline-offset:5px}
+.say{padding-top:clamp(20px,5vh,56px)}
+.say p{font-size:21px;line-height:1.4;max-width:18em;margin:16px 0 26px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 26px;border-radius:4px;background:var(--red);color:#fff;font-weight:700;font-size:19px;text-decoration:none}
+.btn:hover{background:#a82515}
+
+/* About */
+#about{background:var(--sea);color:var(--foam)}
+.two{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(20px,5vw,72px)}
+.two p{font-size:21px}
+.two p+p{margin-top:16px}
+
+/* Flags */
+#flags{background:var(--foam)}
+#flags .in>p{margin-top:12px}
+.flags{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,3vw,40px);margin:36px 0 0;padding:0;list-style:none}
+.flags svg{display:block;width:100%;height:auto;margin-bottom:16px;filter:none}
+
+/* Knots */
+#knots{background:var(--red);color:#fff}
+#knots :focus-visible{outline-color:#fff}
+label{display:block;font-weight:700;margin-bottom:4px}
+input{width:100%;height:44px;accent-color:#fff;margin:0}
+.speeds{display:flex;flex-wrap:wrap;gap:8px 44px;margin-bottom:22px;font-variant-numeric:tabular-nums}
+.speeds span{font-size:20px}
+.speeds b{display:block;font-size:clamp(40px,6vw,64px);line-height:1}
+#knots .two p{margin-top:14px;font-size:18px}
+
+footer{background:var(--deep);color:var(--foam)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+footer p{margin-top:8px}
+
+@media(max-width:760px){
+  .hero{min-height:860px}
+  .hero .art{inset:auto auto 0 50%;width:1100px;max-width:none;height:619px;margin-left:-775px}
+  .two{grid-template-columns:1fr}
+  .flags{grid-template-columns:1fr 1fr}
 }
-  <a class="btn-corner" href="https://Maritimepeak.github.io>Home</a>
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-  <style>
-  html::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -9999;
-    background: url("https://images.pexels.com/photos/27204696/pexels-photo-27204696/free-photo-of-a-blue-and-white-abstract-painting-with-water.jpeg?cs=tinysrgb&dpr=1&w=500") center / cover no-repeat;
-    pointer-events: none;
-  }
 
-  html,
-  body {
-    background-color: transparent !important;
-    background-image: none !important;
-  }
-</style>
+<header class="hero">
+  <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="A red-hulled tall ship sailing past a snow-capped peak">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3e6"/><stop offset="1" stop-color="#fbe9d6"/></linearGradient>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9aa0"/><stop offset="1" stop-color="#0b5563"/></linearGradient>
+      <g id="sail">
+        <path d="M-40 0H40Q58 35 46 66Q0 50-46 66Q-30 32-40 0Z" fill="#fffaf0"/>
+        <path d="M12 0H40Q58 35 46 66Q30 59 16 58Q26 30 12 0Z" fill="#e3d5c0"/>
+        <path d="M-44 0H44" stroke="#4a2a1c" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </defs>
+    <path d="M0 0H1600V640H0Z" fill="url(#sky)"/>
+    <circle cx="1440" cy="190" r="58" fill="#fff6e6"/>
+    <path d="M330 640Q520 540 610 470T780 268Q800 250 822 274Q900 400 990 460T1250 590L1400 640Z" fill="#8fbcc6"/>
+    <path d="M800 256Q812 258 822 274Q900 400 990 460T1250 590L1400 640H900Q930 540 850 450Q860 360 800 256Z" fill="#6fa3b0"/>
+    <path d="M702 372Q746 306 780 268Q800 250 822 274Q850 322 884 364L850 352L828 392L796 356L764 398L742 360Z" fill="#fff"/>
+    <path d="M822 274Q850 322 884 364L850 352L834 382Q834 320 800 256Q812 258 822 274Z" fill="#d5e6ea"/>
+    <path d="M1180 640Q1330 560 1430 570T1600 520V640Z" fill="#5d929f"/>
+    <path d="M0 640V590Q120 560 230 600T460 640Z" fill="#7fb0bb"/>
+    <path d="M0 630H1600V900H0Z" fill="url(#water)"/>
+    <g stroke="#d9f0ec" stroke-width="4" stroke-linecap="round" opacity=".6"><path d="M150 668h120M420 690h70M640 660h150M560 720h90M1420 672h110M1370 700h60"/></g>
+    <g>
+      <path d="M1010 650V318M1120 650V262M1228 650V328" stroke="#4a2a1c" stroke-width="9" stroke-linecap="round"/>
+      <path d="M1290 634L1404 588" stroke="#4a2a1c" stroke-width="8" stroke-linecap="round"/>
+      <path d="M1228 340L1400 590M1120 270L1228 336M1010 326L1120 270M1010 326L926 628" stroke="#4a2a1c" stroke-width="2" fill="none"/>
+      <path d="M1262 402Q1310 510 1392 584Q1320 590 1276 604Q1290 500 1262 402Z" fill="#fffaf0"/>
+      <path d="M1262 402Q1310 510 1392 584Q1350 586 1322 592Q1310 500 1262 402Z" fill="#e3d5c0"/>
+      <use href="#sail" transform="translate(1010 350) scale(.72)"/><use href="#sail" transform="translate(1010 408) scale(.92 1)"/><use href="#sail" transform="translate(1010 484) scale(1.08 1.5)"/>
+      <use href="#sail" transform="translate(1120 296) scale(.74)"/><use href="#sail" transform="translate(1120 356) scale(.95 1.1)"/><use href="#sail" transform="translate(1120 440) scale(1.14 1.9)"/>
+      <use href="#sail" transform="translate(1228 360) scale(.7)"/><use href="#sail" transform="translate(1228 416) scale(.9 1)"/><use href="#sail" transform="translate(1228 492) scale(1.04 1.4)"/>
+      <path d="M1120 262V230Q1092 222 1066 236Q1088 244 1068 256Q1094 246 1120 254Z" fill="#c8321f"/>
+      <path d="M912 612L980 622Q1120 648 1308 626Q1296 706 1246 760H980Q924 716 912 612Z" fill="#c8321f"/>
+      <path d="M1308 626Q1296 706 1246 760H1130Q1220 716 1236 634Z" fill="#96210f"/>
+      <path d="M918 646Q1110 684 1302 656" stroke="#fffaf0" stroke-width="9" fill="none"/>
+      <path d="M912 612L980 622Q1120 648 1308 626" stroke="#4a2a1c" stroke-width="7" fill="none"/>
+    </g>
+    <path d="M0 756Q100 730 200 752T400 752T600 750T800 748T960 728Q1100 752 1290 722Q1400 760 1600 740V900H0Z" fill="#1b7480"/>
+    <path d="M900 742Q930 722 970 732Q1100 752 1250 732Q1290 712 1340 734Q1290 736 1250 748Q1100 766 960 746Z" fill="#eefaf7"/>
+    <path d="M0 822Q130 790 260 818T520 816T780 818T1040 814T1300 818T1600 806V900H0Z" fill="#0b5563"/>
+  </svg>
 
-  <img src="https://media.sailwiz.com/a9c7f1d1e1a/tall-ship.jpg" alt="hi if you see this" class="top-left-img">
+  <nav aria-label="Main">
+    <a href="#">Maritime Peak</a>
+    <div><a href="#about">About</a><a href="#flags">Flags</a><a href="#knots">Knots</a></div>
+  </nav>
+  <div class="say">
+    <h1>Maritime Peak</h1>
+    <p>Nautical information, posted on an easily accessible WhatsApp channel.</p>
+    <a class="btn" href="https://whatsapp.com/channel/0029VbDGK96A89Mgr4lPYV3Q">Follow the channel</a>
+  </div>
+</header>
 
-   
-<a href="https://maritimepeak.github.io" style="position:fixed !important;top:0px !important;left:100px !important;z-index:2147483647 !important;width:200px !important;height:71px !important;display:flex !important;align-items:center !important;justify-content:center !important;background:#2e2e2e !important;color:#fff !important;font:600 20px sans-serif !important;text-decoration:none !important;border-radius:0 !important;visibility:visible !important;opacity:1 !important;">Home</a>
+<main>
+  <section class="band" id="about">
+    <div class="in two">
+      <h2>About the channel</h2>
+      <div>
+        <p>Maritime Peak is a WhatsApp channel created on August 13, 2026. We strive to post nautical information somewhere that is easy for anyone to reach.</p>
+        <p>The name is a spinoff of another WhatsApp channel, “Aviation Peak”.</p>
+      </div>
+    </div>
+  </section>
 
-<a href="https://whatsapp.com/channel/0029VbDGK96A89Mgr4lPYV3Q" style="position:fixed !important;top:0px !important;left:300px !important;z-index:2147483647 !important;width:200px !important;height:71px !important;display:flex !important;align-items:center !important;justify-content:center !important;background:#2e2e2e !important;color:#fff !important;font:600 20px sans-serif !important;text-decoration:none !important;border-radius:0 !important;visibility:visible !important;opacity:1 !important;">Channel</a>
+  <section class="band" id="flags">
+    <div class="in">
+      <h2>“Peak” in signal flags</h2>
+      <p>Ships use the International Code of Signals to talk without a radio. Each flag is a letter, and flown alone it is also a message.</p>
+      <ul class="flags">
+        <li><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M0 0H120V90H0Z" fill="#12479b"/><path d="M38 28H82V62H38Z" fill="#fff"/></svg>
+          <h3>P, Papa</h3>In harbour: everyone report on board, the vessel is about to sail.</li>
+        <li><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M0 0H120V45H0Z" fill="#12479b"/><path d="M0 45H120V90H0Z" fill="#d3271c"/></svg>
+          <h3>E, Echo</h3>I am altering my course to starboard.</li>
+        <li><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M55 0H120L92 45L120 90H55Z" fill="#12479b"/><path d="M1 1H55V89H1Z" fill="#fff" stroke="#b9cccf" stroke-width="2"/></svg>
+          <h3>A, Alfa</h3>I have a diver down. Keep well clear at slow speed.</li>
+        <li><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M0 0H60V90H0Z" fill="#f8cf1c"/><path d="M60 0H120V90H60Z" fill="#12479b"/></svg>
+          <h3>K, Kilo</h3>I wish to communicate with you.</li>
+      </ul>
+    </div>
+  </section>
 
-  <p style="font-size: 32px;">Maritime peak</p>
-  <p style="color: white; font-size: 64px;">maritime peak is a whatsapp channel created on august 13th 2026 the name is a spinoff off the whatsapp channel "aviation peak" we strive to post nautical information on an easily acessible whatsapp channel.</p>
+  <section class="band" id="knots">
+    <div class="in two">
+      <h2>How fast is a knot?</h2>
+      <div>
+        <div class="speeds" aria-live="polite">
+          <span><b id="kn">20</b>knots</span><span><b id="kmh">37.0</b>km/h</span><span><b id="mph">23.0</b>mph</span>
+        </div>
+        <label for="speed">Slide to change the speed</label>
+        <input id="speed" type="range" min="1" max="50" value="20">
+        <p>One knot is one nautical mile per hour, and a nautical mile is exactly 1,852 metres.</p>
+      </div>
+    </div>
+  </section>
+</main>
 
+<footer class="band">
+  <div class="in">
+    <div><h2>Come aboard</h2><p>New posts go out on the WhatsApp channel.</p></div>
+    <a class="btn" href="https://whatsapp.com/channel/0029VbDGK96A89Mgr4lPYV3Q">Follow the channel</a>
+  </div>
+</footer>
+
+<script>
+{
+  const speed = document.getElementById('speed');
+  const show = () => {
+    const kn = Number(speed.value);
+    document.getElementById('kn').textContent = kn;
+    document.getElementById('kmh').textContent = (kn * 1.852).toFixed(1);
+    document.getElementById('mph').textContent = (kn * 1.852 / 1.609344).toFixed(1);
+  };
+  speed.addEventListener('input', show);
+  show();
+}
+</script>
+</body>
+</html>
